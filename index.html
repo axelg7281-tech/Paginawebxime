@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accesorios Rosa Glamour - Tu Tienda de Moda</title>
+    <!-- Carga de Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de color rosa personalizada y fuente Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'rosa-principal': '#fef3f6', // Un rosa muy pálido para el fondo principal
+                        'rosa-acento': '#ff69b4', // Rosa fuerte (hot pink) para acentos
+                        'rosa-claro': '#fce7f3', // Rosa claro para fondos de tarjetas
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilo personalizado para el scrollbar */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background-color: #ff69b4;
+            border-radius: 20px;
+        }
+
+        /* Animación de latido para los botones de Me Gusta */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            10% { transform: scale(1.15); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .heart-liked {
+            animation: heartbeat 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-rosa-principal font-sans text-gray-800">
+
+    <!-- BARRA DE NAVEGACIÓN (HEADER) -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- LOGO LLAMATIVO -->
+            <div class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-rosa-acento" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Icono de Diamante/Joya -->
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.001 2.001M16 16l2 2m-2-5l4 4m-2-2l-4-4m-2-5l-4 4m-2-2l-4-4m-2-5l4 4m2-2l4 4m-2-2l-4-4M12 3v18"></path>
+                </svg>
+                <span class="text-2xl font-extrabold tracking-tight text-pink-700">Rosa Glamour</span>
+            </div>
+
+            <!-- Menú y Acciones -->
+            <nav class="hidden md:flex space-x-6 font-medium">
+                <a href="#productos" class="hover:text-rosa-acento transition duration-300">Novedades</a>
+                <a href="#marcas" class="hover:text-rosa-acento transition duration-300">Marcas</a>
+                <a href="#contacto" class="hover:text-rosa-acento transition duration-300">Contacto</a>
+            </nav>
+
+            <!-- Íconos de Carrito y Me Gusta -->
+            <div class="flex items-center space-x-4">
+                <!-- Botón de Me Gusta/Favoritos -->
+                <button id="favorites-btn" class="relative p-2 rounded-full hover:bg-rosa-claro transition duration-300 focus:outline-none" onclick="toggleSidebar('favorites')">
+                    <svg class="w-6 h-6 text-gray-500 hover:text-red-500 transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    <span id="favorites-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-500 rounded-full">0</span>
+                </button>
+
+                <!-- Botón de Carrito -->
+                <button id="cart-btn" class="relative p-2 rounded-full hover:bg-rosa-claro transition duration-300 focus:outline-none" onclick="toggleSidebar('cart')">
+                    <svg class="w-6 h-6 text-gray-500 hover:text-rosa-acento transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-rosa-acento rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+
+        <!-- SECCIÓN HERO (BANNER PRINCIPAL) -->
+        <section class="bg-pink-300/50 rounded-2xl p-8 md:p-16 mb-12 shadow-xl border-4 border-white/50" style="background-image: url('https://placehold.co/1200x400/FFBCD9/FFFFFF?text=Nueva+Colecci%C3%B3n+Invierno'); background-size: cover; background-position: center;">
+            <div class="max-w-xl bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-2xl">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-pink-700 mb-4 leading-tight">
+                    El Brillo que Te Define
+                </h1>
+                <p class="text-lg text-gray-600 mb-6">
+                    Descubre los accesorios más trendy de la temporada. Edición limitada en tonos pastel.
+                </p>
+                <button class="bg-rosa-acento text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-pink-600 transition duration-300 transform hover:scale-105">
+                    Comprar Ahora
+                </button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE MARCAS DESTACADAS -->
+        <section id="marcas" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-pink-700 mb-8">Marcas Exclusivas</h2>
+            <div class="flex justify-around items-center flex-wrap space-y-4 md:space-y-0">
+                <span class="text-xl font-semibold text-gray-500 hover:text-pink-500 transition duration-300">LUXE B.</span>
+                <span class="text-xl font-semibold text-gray-500 hover:text-pink-500 transition duration-300">STELLA JOYAS</span>
+                <span class="text-xl font-semibold text-gray-500 hover:text-pink-500 transition duration-300">BLOOM H.</span>
+                <span class="text-xl font-semibold text-gray-500 hover:text-pink-500 transition duration-300">DAINTY CO.</span>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE PRODUCTOS LLAMATIVOS -->
+        <section id="productos" class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-pink-700 mb-8">Nuestros Favoritos</h2>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Las tarjetas de productos se renderizarán aquí con JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- SIDEBAR DE CARRITO Y FAVORITOS -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="closeSidebar()"></div>
+
+    <!-- Sidebar principal -->
+    <div id="sidebar" class="fixed right-0 top-0 w-80 h-full bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-6 border-b pb-3 border-gray-200">
+            <h3 id="sidebar-title" class="text-2xl font-bold text-pink-700">Carrito de Compras</h3>
+            <button onclick="closeSidebar()" class="text-gray-500 hover:text-rosa-acento p-2 rounded-full hover:bg-rosa-claro transition duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <div id="sidebar-content">
+            <!-- Contenido dinámico del carrito o favoritos -->
+            <p id="sidebar-empty-message" class="text-gray-500 text-center mt-10">Tu carrito está vacío.</p>
+        </div>
+
+        <div id="cart-footer" class="pt-4 border-t mt-4 border-gray-200 hidden">
+            <div class="flex justify-between items-center mb-4 text-lg font-semibold">
+                <span>Total:</span>
+                <span id="cart-total" class="text-pink-700">$0.00</span>
+            </div>
+            <button class="w-full bg-rosa-acento text-white font-bold py-3 rounded-xl shadow-lg hover:bg-pink-600 transition duration-300">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // --- DATA DE PRODUCTOS (Ahora con URLs de imagen simuladas) ---
+        const products = [
+            // Usamos placehold.co con colores y textos variados para simular imágenes atractivas
+            { id: 1, name: "Collar Celestial", brand: "Dainty Co.", price: 45.99, imageUrl: "https://www.celestia.com.mx/cdn/shop/files/20240418_103935.jpg?v=1713462489&width=1946" },
+            { id: 2, name: "Bolso Elegance", brand: "Luxe Bags", price: 89.50, imageUrl: "https://sofia-valencia.com/cdn/shop/files/elegance-leather-bag-elegance-leather-bag-blue-wolf-store-purple-262739.png?v=1736930943&width=1445" },
+            { id: 3, name: "Set de Anillos 'Aurora'", brand: "Stellar", price: 29.00, imageUrl: "https://tse4.mm.bing.net/th/id/OIP.KJavsCC8OWY1WFwNAAvzwwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 4, name: "Pañuelo Seda Floral", brand: "Bloom H.", price: 19.99, imageUrl: "https://tse2.mm.bing.net/th/id/OIP.WvgfE8Kc7JVUS-8hpR2nMgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 5, name: "Pendientes Gota Rosa", brand: "Dainty Co.", price: 35.75, imageUrl: "https://tse4.mm.bing.net/th/id/OIP.cYkkXqftpXa_9Vl4edvAJQHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 6, name: "Cartera Minimalista", brand: "Luxe Bags", price: 55.00, imageUrl: "https://m.media-amazon.com/images/I/61AHzG9q2KL._AC_SL1000_.jpg" },
+            { id: 7, name: "Pulsera Charm Corazón", brand: "Stellar", price: 22.50, imageUrl: "https://tse3.mm.bing.net/th/id/OIP.FqApNY_vsBJbtL6WCQbmlwHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 8, name: "Cinta de Pelo Velvet", brand: "Bloom H.", price: 12.99, imageUrl: "https://tse3.mm.bing.net/th/id/OIP.lHKE0Knc_-cVLZFRKeODjQHaI9?rs=1&pid=ImgDetMain&o=7&rm=3" },
+        ];
+
+        // --- ESTADO GLOBAL (SIMULACIÓN DE CARRITO Y FAVORITOS) ---
+        let cart = [];
+        let favorites = JSON.parse(localStorage.getItem('rosaGlamourFavorites')) || [];
+        let currentSidebar = null;
+
+        // Función para renderizar el producto individual
+        function renderProductCard(product) {
+            const isLiked = favorites.includes(product.id);
+            const heartColor = isLiked ? 'text-red-500' : 'text-gray-400 hover:text-red-500';
+            const heartClass = isLiked ? 'heart-liked' : '';
+            const inCart = cart.some(item => item.id === product.id);
+            const cartButtonText = inCart ? 'Añadido' : 'Añadir al Carrito';
+            const cartButtonColor = inCart ? 'bg-pink-600' : 'bg-rosa-acento';
+
+            return `
+                <div class="bg-white rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 p-4 border-t-4 border-rosa-acento/50">
+                    <div class="relative">
+                        <!-- IMAGEN REAL AHORA USANDO imageUrl -->
+                        <img src="${product.imageUrl}" alt="${product.name}" class="w-full h-48 object-cover rounded-lg mb-4">
+                        
+                        <!-- Botón de Me Gusta -->
+                        <button onclick="toggleFavorite(${product.id}, this)" class="absolute top-2 right-2 p-2 bg-white rounded-full shadow-md transform hover:scale-110 transition duration-300 focus:outline-none">
+                            <svg class="w-6 h-6 ${heartColor} ${heartClass}" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </button>
+                    </div>
+
+                    <p class="text-sm text-gray-500">${product.brand}</p>
+                    <h3 class="text-xl font-semibold text-pink-700 mb-2">${product.name}</h3>
+                    <p class="text-2xl font-bold text-rosa-acento mb-4">$${product.price.toFixed(2)}</p>
+
+                    <!-- Botón de Carrito -->
+                    <button id="cart-btn-${product.id}" onclick="addToCart(${product.id})" class="w-full ${cartButtonColor} text-white font-bold py-2 rounded-lg shadow-md hover:opacity-90 transition duration-300">
+                        ${cartButtonText}
+                    </button>
+                </div>
+            `;
+        }
+
+        // --- FUNCIONES DEL ESTADO ---
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function updateFavoritesUI() {
+            const favoritesCount = document.getElementById('favorites-count');
+            favoritesCount.textContent = favorites.length;
+            localStorage.setItem('rosaGlamourFavorites', JSON.stringify(favorites));
+        }
+
+        // Renderiza todos los productos en la cuadrícula
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(renderProductCard).join('');
+            updateFavoritesUI(); // Asegura que los corazones se muestren correctamente al cargar
+        }
+
+        function toggleFavorite(productId, buttonElement) {
+            const index = favorites.indexOf(productId);
+            if (index > -1) {
+                // Eliminar de favoritos
+                favorites.splice(index, 1);
+                buttonElement.querySelector('svg').classList.remove('text-red-500', 'heart-liked');
+                buttonElement.querySelector('svg').classList.add('text-gray-400');
+            } else {
+                // Añadir a favoritos
+                favorites.push(productId);
+                buttonElement.querySelector('svg').classList.remove('text-gray-400');
+                buttonElement.querySelector('svg').classList.add('text-red-500', 'heart-liked');
+            }
+            updateFavoritesUI();
+            if (currentSidebar === 'favorites') {
+                renderSidebarContent();
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const cartItem = cart.find(item => item.id === productId);
+
+            if (cartItem) {
+                cartItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            // Actualizar botón del producto
+            const button = document.getElementById(`cart-btn-${productId}`);
+            if (button) {
+                button.textContent = 'Añadido';
+                button.classList.remove('bg-rosa-acento');
+                button.classList.add('bg-pink-600');
+            }
+
+            updateCartUI();
+            if (currentSidebar === 'cart') {
+                renderSidebarContent();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            
+            // Revertir botón del producto
+            const button = document.getElementById(`cart-btn-${productId}`);
+            if (button) {
+                button.textContent = 'Añadir al Carrito';
+                button.classList.remove('bg-pink-600');
+                button.classList.add('bg-rosa-acento');
+            }
+
+            updateCartUI();
+            if (currentSidebar === 'cart') {
+                renderSidebarContent();
+            }
+            renderProducts(); // Re-renderiza para que el texto del botón se actualice si la vista no se actualiza automáticamente.
+        }
+        
+        // --- FUNCIONES DEL SIDEBAR ---
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.add('translate-x-full');
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+            currentSidebar = null;
+        }
+
+        function toggleSidebar(type) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const title = document.getElementById('sidebar-title');
+            const cartFooter = document.getElementById('cart-footer');
+
+            // Si ya está abierto y se presiona el mismo botón, cerrarlo
+            if (currentSidebar === type) {
+                closeSidebar();
+                return;
+            }
+
+            currentSidebar = type;
+            sidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+
+            if (type === 'cart') {
+                title.textContent = 'Carrito de Compras';
+                cartFooter.classList.remove('hidden');
+            } else if (type === 'favorites') {
+                title.textContent = 'Mis Favoritos';
+                cartFooter.classList.add('hidden');
+            }
+
+            renderSidebarContent();
+        }
+
+        function renderSidebarContent() {
+            const content = document.getElementById('sidebar-content');
+            const emptyMessage = document.getElementById('sidebar-empty-message');
+            
+            content.innerHTML = '';
+            
+            if (currentSidebar === 'cart') {
+                if (cart.length === 0) {
+                    emptyMessage.textContent = 'Tu carrito está vacío.';
+                    emptyMessage.classList.remove('hidden');
+                    document.getElementById('cart-footer').classList.add('hidden');
+                } else {
+                    emptyMessage.classList.add('hidden');
+                    document.getElementById('cart-footer').classList.remove('hidden');
+                    
+                    cart.forEach(item => {
+                        content.innerHTML += `
+                            <div class="flex items-center space-x-4 py-3 border-b border-rosa-claro">
+                                <!-- IMAGEN REAL AHORA USANDO imageUrl -->
+                                <img src="${item.imageUrl}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md">
+                                <div class="flex-grow">
+                                    <p class="font-semibold text-pink-700">${item.name}</p>
+                                    <p class="text-sm text-gray-500">${item.quantity} x $${item.price.toFixed(2)}</p>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-red-400 hover:text-red-600 transition duration-300">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        `;
+                    });
+                }
+            } else if (currentSidebar === 'favorites') {
+                const favoriteProducts = products.filter(p => favorites.includes(p.id));
+
+                if (favoriteProducts.length === 0) {
+                    emptyMessage.textContent = 'No tienes productos guardados como favoritos.';
+                    emptyMessage.classList.remove('hidden');
+                } else {
+                    emptyMessage.classList.add('hidden');
+                    
+                    favoriteProducts.forEach(item => {
+                        content.innerHTML += `
+                            <div class="flex items-center space-x-4 py-3 border-b border-rosa-claro">
+                                <!-- IMAGEN REAL AHORA USANDO imageUrl -->
+                                <img src="${item.imageUrl}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md">
+                                <div class="flex-grow">
+                                    <p class="font-semibold text-pink-700">${item.name}</p>
+                                    <p class="text-sm text-gray-500">${item.brand}</p>
+                                    <p class="text-lg font-bold text-rosa-acento">$${item.price.toFixed(2)}</p>
+                                </div>
+                                <button onclick="toggleFavorite(${item.id}, document.querySelector('#cart-btn-${item.id}'))" class="text-red-400 hover:text-red-600 transition duration-300">
+                                    <!-- Icono de corazón lleno para eliminar de favoritos -->
+                                    <svg class="w-6 h-6" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                </button>
+                            </div>
+                        `;
+                    });
+                }
+            }
+        }
+
+        // Inicialización al cargar la página
+        window.onload = function() {
+            renderProducts();
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>
